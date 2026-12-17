@@ -1,0 +1,103 @@
+@prefix e: <urn:psi:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:Control a e:Scenario ;
+    rdfs:label "Мониторинг"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Monitor ;
+    e:created "2026-12-17T13:36:24.198698+00:00"^^xsd:dateTime ;
+    e:first e:sLoad .
+
+e:Scenario a owl:Class ;
+    rdfs:label "Scenario"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.198410+00:00"^^xsd:dateTime .
+
+e:sAlign a e:Scene ;
+    rdfs:label "Проверка времени"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Align ;
+    e:created "2026-12-17T13:36:24.199045+00:00"^^xsd:dateTime ;
+    e:nextScene e:sScore ;
+    e:operation "Проверить синхронность" ;
+    e:pre "Сводка получена" ;
+    e:result e:state .
+
+e:sChoose a e:Scene ;
+    rdfs:label "Выбор ветви"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Choose ;
+    e:created "2026-12-17T13:36:24.199910+00:00"^^xsd:dateTime ;
+    e:nextScene e:sKeep,
+        e:sStop,
+        e:sTrain ;
+    e:operation "Разрешить конфликт" ;
+    e:pre "Оценка готова" ;
+    e:result e:action .
+
+e:sKeep a e:Scene ;
+    rdfs:label "Сохранение весов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Keep ;
+    e:created "2026-12-17T13:36:24.200401+00:00"^^xsd:dateTime ;
+    e:nextScene e:sRecord ;
+    e:operation "Проверить архив" ;
+    e:pre "Keep" ;
+    e:result e:archive .
+
+e:sLoad a e:Scene ;
+    rdfs:label "Приём сводки"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Load ;
+    e:created "2026-12-17T13:36:24.198794+00:00"^^xsd:dateTime ;
+    e:nextScene e:sAlign ;
+    e:operation "Уточнить ручной запрос" ;
+    e:pre "Начало" ;
+    e:result e:force .
+
+e:sScore a e:Scene ;
+    rdfs:label "Оценка сдвига"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Score ;
+    e:created "2026-12-17T13:36:24.199765+00:00"^^xsd:dateTime ;
+    e:nextScene e:sChoose ;
+    e:operation "Сравнить PSI" ;
+    e:pre "Статус известен" ;
+    e:result e:band .
+
+e:sStop a e:Scene ;
+    rdfs:label "Разбор сбоя"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Stop ;
+    e:created "2026-12-17T13:36:24.200538+00:00"^^xsd:dateTime ;
+    e:nextScene e:sRecord ;
+    e:operation "Заблокировать выдачу" ;
+    e:pre "Stop" ;
+    e:result e:archive .
+
+e:sTrain a e:Scene ;
+    rdfs:label "Переобучение"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Train ;
+    e:created "2026-12-17T13:36:24.200280+00:00"^^xsd:dateTime ;
+    e:nextScene e:sRecord ;
+    e:operation "Назначить обучение" ;
+    e:pre "Train" ;
+    e:result e:archive .
+
+e:sRecord a e:Scene ;
+    rdfs:label "Регистрация"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Record ;
+    e:created "2026-12-17T13:36:24.200732+00:00"^^xsd:dateTime ;
+    e:operation "Зафиксировать результат" ;
+    e:pre "Ветка пройдена" ;
+    e:result e:report .
+
+e:Scene a owl:Class ;
+    rdfs:label "Scene"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.198501+00:00"^^xsd:dateTime .
+

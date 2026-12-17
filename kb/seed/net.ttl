@@ -1,0 +1,731 @@
+@prefix e: <urn:psi:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:Base a e:Concept ;
+    rdfs:label "Базовый опыт"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.172154+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Контрольный опыт»." ;
+    e:example e:Trial ;
+    e:group "Данные" .
+
+e:Desk a e:Concept ;
+    rdfs:label "Стенд 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.174727+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Рабочая станция»." ;
+    e:example e:Host ;
+    e:group "Оборудование" ;
+    e:part e:Chip .
+
+e:File a e:Concept ;
+    rdfs:label "Файл модели"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.174134+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Веса»." ;
+    e:example e:Weights ;
+    e:group "Данные" .
+
+e:Force a e:Concept ;
+    rdfs:label "Ручной запрос"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:Train ;
+    e:created "2026-12-17T13:36:24.143766+00:00"^^xsd:dateTime ;
+    e:definition "Явная команда инженера на переобучение." ;
+    e:group "Нормы" ;
+    e:limits e:Choose .
+
+e:Integrity a e:Concept ;
+    rdfs:label "Сверка версий"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.145065+00:00"^^xsd:dateTime ;
+    e:definition "Определяет допустимость повторного чтения архива." ;
+    e:group "Нормы" ;
+    e:limits e:Keep,
+        e:Record .
+
+e:Job a e:Concept ;
+    rdfs:label "Prefect 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:Monitor ;
+    e:created "2026-12-17T13:36:24.176318+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Оркестратор»." ;
+    e:example e:Flow ;
+    e:group "Система" .
+
+e:Limit a e:Concept ;
+    rdfs:label "Порог дрейфа"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:Train ;
+    e:created "2026-12-17T13:36:24.143443+00:00"^^xsd:dateTime ;
+    e:definition "Среднее PSI от 0,80 включает обучение в учебном опыте." ;
+    e:group "Нормы" ;
+    e:limits e:Choose,
+        e:Score .
+
+e:Log a e:Concept ;
+    rdfs:label "MLflow 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.176129+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Журнал опытов»." ;
+    e:example e:Registry ;
+    e:group "Система" .
+
+e:Missing a e:Concept ;
+    rdfs:label "Контроль весов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:Train ;
+    e:created "2026-12-17T13:36:24.143679+00:00"^^xsd:dateTime ;
+    e:definition "Отсутствие файла требует обучения при допустимом входе." ;
+    e:group "Нормы" ;
+    e:limits e:Train .
+
+e:Net a e:Concept ;
+    rdfs:label "CMA 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.175722+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Межмодальное внимание»." ;
+    e:example e:Cross ;
+    e:group "Система" ;
+    e:uses e:Now .
+
+e:Pred a e:Concept ;
+    rdfs:label "predictions.npz"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.174398+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Архив прогнозов»." ;
+    e:example e:Archive ;
+    e:group "Данные" .
+
+e:Ref a e:Concept ;
+    rdfs:label "Опора A"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.172618+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Опорная выборка»." ;
+    e:example e:Reference ;
+    e:group "Данные" .
+
+e:Rnn a e:Concept ;
+    rdfs:label "LSTM 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.175930+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Числовая LSTM»." ;
+    e:example e:LSTM ;
+    e:group "Система" .
+
+e:Session a e:Concept ;
+    rdfs:label "Контроль B"@ru ;
+    e:actor e:Ops ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.176588+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Сеанс контроля»." ;
+    e:example e:Event ;
+    e:group "Данные" ;
+    e:input e:Shift ;
+    e:output e:Review .
+
+e:System a e:Concept ;
+    rdfs:label "Система прогноза"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.145161+00:00"^^xsd:dateTime ;
+    e:definition "Объединяет подготовку окон, модели и анализ результата." ;
+    e:group "Система" ;
+    e:on e:Host ;
+    e:part e:Flow,
+        e:Model,
+        e:Registry,
+        e:Version .
+
+e:Time a e:Concept ;
+    rdfs:label "Временная граница"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:Stop ;
+    e:created "2026-12-17T13:36:24.143571+00:00"^^xsd:dateTime ;
+    e:definition "Запрещает использовать сведения из будущего." ;
+    e:group "Нормы" ;
+    e:limits e:Align .
+
+e:User a e:Concept ;
+    rdfs:label "Аналитик 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.175153+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Аналитик»." ;
+    e:example e:Analyst ;
+    e:group "Участники" .
+
+e:actor a e:Relation ;
+    rdfs:label "исполнитель"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.150982+00:00"^^xsd:dateTime ;
+    e:domainGroup "Данные" ;
+    e:inverse "участвует" ;
+    e:rangeGroup "Участники" ;
+    e:transitive false .
+
+e:auto a e:Relation ;
+    rdfs:label "автоматизирует"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.150064+00:00"^^xsd:dateTime ;
+    e:domainGroup "Система" ;
+    e:inverse "автоматизирован" ;
+    e:rangeGroup "Процессы" ;
+    e:transitive false .
+
+e:before a e:Relation ;
+    rdfs:label "предшествует"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.150718+00:00"^^xsd:dateTime ;
+    e:domainGroup "Процессы" ;
+    e:inverse "следует" ;
+    e:rangeGroup "Процессы" ;
+    e:transitive true .
+
+e:cause a e:Relation ;
+    rdfs:label "вызывает"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.150372+00:00"^^xsd:dateTime ;
+    e:domainGroup "Данные",
+        "Нормы" ;
+    e:inverse "вызвано" ;
+    e:rangeGroup "Процессы" ;
+    e:transitive false .
+
+e:does a e:Relation ;
+    rdfs:label "выполняет"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.148494+00:00"^^xsd:dateTime ;
+    e:domainGroup "Участники" ;
+    e:inverse "выполняется" ;
+    e:rangeGroup "Процессы" ;
+    e:transitive false .
+
+e:example a e:Relation ;
+    rdfs:label "экземпляр"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.147169+00:00"^^xsd:dateTime ;
+    e:domainGroup "Данные",
+        "Оборудование",
+        "Система",
+        "Участники" ;
+    e:inverse "имеет пример" ;
+    e:rangeGroup "Данные",
+        "Оборудование",
+        "Система",
+        "Участники" ;
+    e:transitive false .
+
+e:goal a e:Relation ;
+    rdfs:label "обеспечивает"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.151556+00:00"^^xsd:dateTime ;
+    e:domainGroup "Процессы" ;
+    e:inverse "достигается" ;
+    e:rangeGroup "Цели" ;
+    e:transitive false .
+
+e:input a e:Relation ;
+    rdfs:label "вход"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.151153+00:00"^^xsd:dateTime ;
+    e:domainGroup "Данные" ;
+    e:inverse "подан в" ;
+    e:rangeGroup "Данные" ;
+    e:transitive false .
+
+e:isA a e:Relation ;
+    rdfs:label "является"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.146279+00:00"^^xsd:dateTime ;
+    e:domainGroup "Данные",
+        "Нормы",
+        "Оборудование",
+        "Процессы",
+        "Система",
+        "Участники",
+        "Цели" ;
+    e:inverse "вид" ;
+    e:rangeGroup "Данные",
+        "Нормы",
+        "Оборудование",
+        "Процессы",
+        "Система",
+        "Участники",
+        "Цели" ;
+    e:transitive true .
+
+e:limits a e:Relation ;
+    rdfs:label "ограничивает"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.150839+00:00"^^xsd:dateTime ;
+    e:domainGroup "Нормы" ;
+    e:inverse "регулируется" ;
+    e:rangeGroup "Процессы" ;
+    e:transitive false .
+
+e:makes a e:Relation ;
+    rdfs:label "создаёт"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.148794+00:00"^^xsd:dateTime ;
+    e:domainGroup "Процессы",
+        "Система" ;
+    e:inverse "создаётся" ;
+    e:rangeGroup "Данные" ;
+    e:transitive false .
+
+e:metric a e:Relation ;
+    rdfs:label "характеризуется"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.148051+00:00"^^xsd:dateTime ;
+    e:domainGroup "Данные",
+        "Цели" ;
+    e:inverse "характеризует" ;
+    e:rangeGroup "Цели" ;
+    e:transitive false .
+
+e:on a e:Relation ;
+    rdfs:label "размещён"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.151419+00:00"^^xsd:dateTime ;
+    e:domainGroup "Система" ;
+    e:inverse "содержит" ;
+    e:rangeGroup "Оборудование" ;
+    e:transitive false .
+
+e:output a e:Relation ;
+    rdfs:label "результат"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.151300+00:00"^^xsd:dateTime ;
+    e:domainGroup "Данные" ;
+    e:inverse "получен в" ;
+    e:rangeGroup "Данные" ;
+    e:transitive false .
+
+e:part a e:Relation ;
+    rdfs:label "включает"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.148255+00:00"^^xsd:dateTime ;
+    e:domainGroup "Оборудование",
+        "Процессы",
+        "Система" ;
+    e:inverse "входит в" ;
+    e:rangeGroup "Оборудование",
+        "Процессы",
+        "Система" ;
+    e:transitive true .
+
+e:uses a e:Relation ;
+    rdfs:label "использует"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.148632+00:00"^^xsd:dateTime ;
+    e:domainGroup "Процессы",
+        "Система" ;
+    e:inverse "используется" ;
+    e:rangeGroup "Данные",
+        "Оборудование",
+        "Система" ;
+    e:transitive false .
+
+e:Analyst a e:Concept ;
+    rdfs:label "Аналитик"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.134553+00:00"^^xsd:dateTime ;
+    e:definition "Сопоставляет ошибки на одних целевых датах." ;
+    e:does e:Choose,
+        e:Keep,
+        e:Record,
+        e:Score ;
+    e:group "Участники" .
+
+e:Chip a e:Concept ;
+    rdfs:label "CPU стенда"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.174947+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Процессор»." ;
+    e:example e:CPU ;
+    e:group "Оборудование" .
+
+e:Cross a e:Concept ;
+    rdfs:label "Межмодальное внимание"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.145880+00:00"^^xsd:dateTime ;
+    e:definition "Модель, согласующая представления двух входов." ;
+    e:group "Система" ;
+    e:isA e:Neural ;
+    e:makes e:Forecast ;
+    e:uses e:News,
+        e:Numbers .
+
+e:DA a e:Concept ;
+    rdfs:label "Направленная точность"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137617+00:00"^^xsd:dateTime ;
+    e:definition "Доля совпавших направлений изменения." ;
+    e:group "Цели" .
+
+e:Event a e:Concept ;
+    rdfs:label "Сеанс контроля"@ru ;
+    e:actor e:Engineer ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142562+00:00"^^xsd:dateTime ;
+    e:definition "Событие, связывающее исполнителя, вход и решение." ;
+    e:group "Данные" ;
+    e:input e:Batch,
+        e:Trial ;
+    e:isA e:Data ;
+    e:output e:Review .
+
+e:Hash a e:Concept ;
+    rdfs:label "Хэш"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142699+00:00"^^xsd:dateTime ;
+    e:definition "Идентификатор содержимого артефакта для сверки." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:LSTM a e:Concept ;
+    rdfs:label "Числовая LSTM"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.145972+00:00"^^xsd:dateTime ;
+    e:definition "Базовая сеть, работающая с числовым рядом." ;
+    e:group "Система" ;
+    e:isA e:Neural ;
+    e:makes e:Forecast ;
+    e:uses e:Numbers .
+
+e:MAE a e:Concept ;
+    rdfs:label "MAE"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137482+00:00"^^xsd:dateTime ;
+    e:definition "Средний модуль ошибки на тестовых датах." ;
+    e:group "Цели" .
+
+e:Now a e:Concept ;
+    rdfs:label "Пакет B"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.173676+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Текущая выборка»." ;
+    e:example e:Batch ;
+    e:group "Данные" .
+
+e:Ops a e:Concept ;
+    rdfs:label "Инженер 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.175560+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Инженер»." ;
+    e:example e:Engineer ;
+    e:group "Участники" .
+
+e:Quality a e:Concept ;
+    rdfs:label "Качество прогноза"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137279+00:00"^^xsd:dateTime ;
+    e:definition "Близость оценок к наблюдаемой доходности." ;
+    e:group "Цели" ;
+    e:metric e:DA,
+        e:MAE .
+
+e:Shift a e:Concept ;
+    rdfs:label "Сдвиг"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.172356+00:00"^^xsd:dateTime ;
+    e:definition "Экземпляр понятия «Контрольный опыт»." ;
+    e:example e:Trial ;
+    e:group "Данные" .
+
+e:Stability a e:Concept ;
+    rdfs:label "Стабильность входа"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137810+00:00"^^xsd:dateTime ;
+    e:definition "Сходство распределений с опорным периодом." ;
+    e:group "Цели" ;
+    e:metric e:PSI .
+
+e:Target a e:Concept ;
+    rdfs:label "Доходность"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.141292+00:00"^^xsd:dateTime ;
+    e:definition "Относительное изменение индекса на следующем шаге." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Version a e:Concept ;
+    rdfs:label "Контроль версий"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:Load ;
+    e:created "2026-12-17T13:36:24.146202+00:00"^^xsd:dateTime ;
+    e:definition "DVC связывает стадии с версиями файлов." ;
+    e:group "Система" .
+
+e:CPU a e:Concept ;
+    rdfs:label "Процессор"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.143347+00:00"^^xsd:dateTime ;
+    e:definition "Устройство выполнения операций обучения." ;
+    e:group "Оборудование" .
+
+e:Engineer a e:Concept ;
+    rdfs:label "Инженер"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137073+00:00"^^xsd:dateTime ;
+    e:definition "Отвечает за повторный запуск и проверку входа." ;
+    e:does e:Align,
+        e:Load,
+        e:Monitor,
+        e:Stop,
+        e:Train ;
+    e:group "Участники" .
+
+e:Flow a e:Concept ;
+    rdfs:label "Оркестратор"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:Choose,
+        e:Monitor,
+        e:Train ;
+    e:created "2026-12-17T13:36:24.145350+00:00"^^xsd:dateTime ;
+    e:definition "Prefect координирует запуск стадий опыта." ;
+    e:group "Система" .
+
+e:Forecast a e:Concept ;
+    rdfs:label "Прогноз"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.141395+00:00"^^xsd:dateTime ;
+    e:definition "Оценка будущей доходности на одну дату." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Host a e:Concept ;
+    rdfs:label "Рабочая станция"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142764+00:00"^^xsd:dateTime ;
+    e:definition "Физический узел вычислительного стенда." ;
+    e:group "Оборудование" ;
+    e:part e:CPU .
+
+e:Model a e:Concept ;
+    rdfs:label "Модель"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.145576+00:00"^^xsd:dateTime ;
+    e:definition "Отображение доступного входа в оценку доходности." ;
+    e:group "Система" .
+
+e:Neural a e:Concept ;
+    rdfs:label "Нейросеть"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.145733+00:00"^^xsd:dateTime ;
+    e:definition "Модель с обучаемыми параметрами слоёв." ;
+    e:group "Система" ;
+    e:isA e:Model .
+
+e:News a e:Concept ;
+    rdfs:label "Новостное окно"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.141100+00:00"^^xsd:dateTime ;
+    e:definition "Признаки публикаций, доступных к отсечке." ;
+    e:group "Данные" ;
+    e:isA e:Window .
+
+e:PSI a e:Concept ;
+    rdfs:label "Средний PSI"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137707+00:00"^^xsd:dateTime ;
+    e:definition "Среднее индексов сдвига по входным признакам." ;
+    e:group "Цели" .
+
+e:Registry a e:Concept ;
+    rdfs:label "Журнал опытов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:Record ;
+    e:created "2026-12-17T13:36:24.146116+00:00"^^xsd:dateTime ;
+    e:definition "MLflow хранит параметры и показатели запусков." ;
+    e:group "Система" .
+
+e:Repeat a e:Concept ;
+    rdfs:label "Воспроизводимость"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137376+00:00"^^xsd:dateTime ;
+    e:definition "Возможность восстановить состав конкретного опыта." ;
+    e:group "Цели" .
+
+e:Archive a e:Concept ;
+    rdfs:label "Архив прогнозов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.141616+00:00"^^xsd:dateTime ;
+    e:definition "Файл predictions.npz с результатами расчёта." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Load a e:Concept ;
+    rdfs:label "Приём сводки"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:Align ;
+    e:created "2026-12-17T13:36:24.138043+00:00"^^xsd:dateTime ;
+    e:definition "Получение значений одного опыта." ;
+    e:group "Процессы" ;
+    e:uses e:Batch,
+        e:Reference,
+        e:Run .
+
+e:Monitor a e:Concept ;
+    rdfs:label "Мониторинг"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.137897+00:00"^^xsd:dateTime ;
+    e:definition "Процедура выбора действия по состоянию входа и весов." ;
+    e:goal e:Repeat,
+        e:Stability ;
+    e:group "Процессы" ;
+    e:part e:Align,
+        e:Choose,
+        e:Keep,
+        e:Load,
+        e:Record,
+        e:Score,
+        e:Stop,
+        e:Train .
+
+e:Numbers a e:Concept ;
+    rdfs:label "Числовое окно"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.141188+00:00"^^xsd:dateTime ;
+    e:definition "История числовых наблюдений за тот же период." ;
+    e:group "Данные" ;
+    e:isA e:Window .
+
+e:Reference a e:Concept ;
+    rdfs:label "Опорная выборка"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142056+00:00"^^xsd:dateTime ;
+    e:definition "Наблюдения, определяющие границы корзин PSI." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Run a e:Concept ;
+    rdfs:label "Опыт"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142390+00:00"^^xsd:dateTime ;
+    e:definition "Объединяет данные и признаки состояния одного запуска." ;
+    e:group "Данные" ;
+    e:isA e:Data ;
+    e:metric e:PSI .
+
+e:Trial a e:Concept ;
+    rdfs:label "Контрольный опыт"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142478+00:00"^^xsd:dateTime ;
+    e:definition "Опыт с установленным порядком контроля сдвига." ;
+    e:group "Данные" ;
+    e:isA e:Run .
+
+e:Window a e:Concept ;
+    rdfs:label "Входное окно"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.140940+00:00"^^xsd:dateTime ;
+    e:definition "Последовательность позиций до момента прогноза." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Align a e:Concept ;
+    rdfs:label "Проверка времени"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:Score ;
+    e:created "2026-12-17T13:36:24.138135+00:00"^^xsd:dateTime ;
+    e:definition "Проверка доступности обеих модальностей к отсечке." ;
+    e:group "Процессы" ;
+    e:uses e:News,
+        e:Numbers .
+
+e:Batch a e:Concept ;
+    rdfs:label "Текущая выборка"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142180+00:00"^^xsd:dateTime ;
+    e:definition "Вход, распределение которого сравнивается с опорным." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Keep a e:Concept ;
+    rdfs:label "Сохранение весов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:Record ;
+    e:created "2026-12-17T13:36:24.140439+00:00"^^xsd:dateTime ;
+    e:definition "Продолжение работы с имеющейся моделью." ;
+    e:group "Процессы" ;
+    e:uses e:Archive,
+        e:Weights .
+
+e:Review a e:Concept ;
+    rdfs:label "Решение"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.142288+00:00"^^xsd:dateTime ;
+    e:definition "Запись о действии и правиле, выбранном при конфликте." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Score a e:Concept ;
+    rdfs:label "Оценка сдвига"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:Choose ;
+    e:created "2026-12-17T13:36:24.138261+00:00"^^xsd:dateTime ;
+    e:definition "Сопоставление среднего PSI с границей." ;
+    e:group "Процессы" ;
+    e:uses e:Batch,
+        e:Reference .
+
+e:Stop a e:Concept ;
+    rdfs:label "Разбор сбоя"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:Record ;
+    e:created "2026-12-17T13:36:24.140580+00:00"^^xsd:dateTime ;
+    e:definition "Возврат входа инженеру при нарушении условий." ;
+    e:group "Процессы" .
+
+e:Weights a e:Concept ;
+    rdfs:label "Веса"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.141498+00:00"^^xsd:dateTime ;
+    e:definition "Сохранённые параметры межмодальной модели." ;
+    e:group "Данные" ;
+    e:isA e:Data .
+
+e:Choose a e:Concept ;
+    rdfs:label "Выбор ветви"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:Keep,
+        e:Stop,
+        e:Train ;
+    e:created "2026-12-17T13:36:24.138345+00:00"^^xsd:dateTime ;
+    e:definition "Определение действия с учётом исключений." ;
+    e:group "Процессы" ;
+    e:makes e:Review ;
+    e:uses e:Run,
+        e:Weights .
+
+e:Record a e:Concept ;
+    rdfs:label "Регистрация"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.140689+00:00"^^xsd:dateTime ;
+    e:definition "Сохранение решения с его основанием." ;
+    e:goal e:Repeat ;
+    e:group "Процессы" ;
+    e:makes e:Archive ;
+    e:uses e:Hash,
+        e:Review .
+
+e:Train a e:Concept ;
+    rdfs:label "Переобучение"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:Record ;
+    e:created "2026-12-17T13:36:24.140341+00:00"^^xsd:dateTime ;
+    e:definition "Назначение повторной подгонки весов." ;
+    e:goal e:Quality ;
+    e:group "Процессы" ;
+    e:makes e:Weights ;
+    e:uses e:Target,
+        e:Window .
+
+e:Data a e:Concept ;
+    rdfs:label "Данные опыта"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.140874+00:00"^^xsd:dateTime ;
+    e:definition "Сведения, связанные с конкретным запуском." ;
+    e:group "Данные" .
+

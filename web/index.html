@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><title>Контроль сдвига · База знаний</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f0f3f6;
+      color: #18344b;
+      font: 15px/1.45 Arial;
+    }
+    header {
+      background: #102e47;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 15px 2%;
+      gap: 8px;
+    }
+    header b {
+      font-size: 20px;
+      margin-right: 3%;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      border: 1px solid #c5d3df;
+      border-radius: 6px;
+      padding: 7px 10px;
+      background: white;
+      color: inherit;
+      max-width: 100%;
+      margin: 2px;
+    }
+    button,
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover,
+    button.hot,
+    .active {
+      background: #007668;
+      color: white;
+    }
+    header button {
+      background: transparent;
+      border: none;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 15px;
+      padding: 18px;
+    }
+    article,
+    aside {
+      min-width: 0;
+    }
+    section,
+    aside {
+      background: white;
+      border: 1px solid #d6dfe6;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      overflow: auto;
+    }
+    aside {
+      position: sticky;
+      top: 8px;
+      align-self: start;
+      max-height: 96vh;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    h2,
+    h3,
+    p {
+      margin: 0 0 10px;
+    }
+    h3 {
+      margin-top: 7px;
+    }
+    small,
+    summary {
+      color: #42637c;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    td,
+    th {
+      padding: 6px;
+      border-bottom: 1px solid #dce5eb;
+      text-align: left;
+    }
+    th {
+      background: #eef4f7;
+    }
+    textarea {
+      width: 100%;
+      height: 90px;
+      font: 15px monospace;
+    }
+    details {
+      margin: 9px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .tag {
+      background: #e2f5ef;
+      color: #00665d;
+      padding: 5px 9px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    label {
+      display: inline-block;
+      margin: 4px;
+    }
+    label input {
+      width: 145px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    svg g {
+      cursor: pointer;
+    }
+    #err {
+      background: #fff1df;
+      white-space: pre-wrap;
+      max-height: 240px;
+      overflow: auto;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    #err:not(:empty) {
+      padding: 12px;
+    }
+    aside b {
+      display: block;
+      margin: 10px 0 2px;
+      color: #007668;
+    }
+    .split {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 950px) {
+      main,
+      .grid {
+        display: block;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <header><b>PSI / База знаний</b></header>
+  <div id="err"></div>
+  <main>
+    <article></article>
+    <aside></aside>
+  </main>
+  <script src="/web/app.js"></script>
+</html>

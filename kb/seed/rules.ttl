@@ -1,0 +1,279 @@
+@prefix e: <urn:psi:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:R01 a e:Rule ;
+    rdfs:label "R01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.190427+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 60 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:band \"high\" } WHERE { ?x a e:f_Run . ?x e:psi ?a . ?x e:threshold ?b . FILTER(?a >= ?b) }" .
+
+e:R02 a e:Rule ;
+    rdfs:label "R02"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.190640+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 60 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:band \"low\" } WHERE { ?x a e:f_Run . ?x e:psi ?a . ?x e:threshold ?b . FILTER(?a < ?b) }" .
+
+e:R03 a e:Rule ;
+    rdfs:label "R03"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.190796+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 90 ;
+    e:scope e:f_Run ;
+    e:source e:Time ;
+    e:updateText "INSERT { ?x e:state \"ok\" } WHERE { ?x a e:f_Run . ?x e:aligned 1 . }" .
+
+e:R04 a e:Rule ;
+    rdfs:label "R04"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.191042+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 90 ;
+    e:scope e:f_Run ;
+    e:source e:Time ;
+    e:updateText "INSERT { ?x e:state \"bad\" } WHERE { ?x a e:f_Run . ?x e:aligned 0 . }" .
+
+e:R05 a e:Rule ;
+    rdfs:label "R05"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.191215+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 65 ;
+    e:scope e:f_Run ;
+    e:source e:Missing ;
+    e:updateText "INSERT { ?x e:file \"lost\" } WHERE { ?x a e:f_Run . ?x e:weights 0 . }" .
+
+e:R06 a e:Rule ;
+    rdfs:label "R06"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.191325+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 65 ;
+    e:scope e:f_Run ;
+    e:source e:Missing ;
+    e:updateText "INSERT { ?x e:file \"ready\" } WHERE { ?x a e:f_Run . ?x e:weights 1 . }" .
+
+e:R07 a e:Rule ;
+    rdfs:label "R07"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.191505+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 64 ;
+    e:scope e:f_Run ;
+    e:source e:Force ;
+    e:updateText "INSERT { ?x e:demand \"yes\" } WHERE { ?x a e:f_Run . ?x e:force 1 . }" .
+
+e:R08 a e:Rule ;
+    rdfs:label "R08"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.191806+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 64 ;
+    e:scope e:f_Run ;
+    e:source e:Force ;
+    e:updateText "INSERT { ?x e:demand \"no\" } WHERE { ?x a e:f_Run . ?x e:force 0 . }" .
+
+e:R09 a e:Rule ;
+    rdfs:label "R09"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.192055+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 55 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:drift \"yes\" } WHERE { ?x a e:f_Run . ?x e:band \"high\" . ?x e:state \"ok\" . }" .
+
+e:R10 a e:Rule ;
+    rdfs:label "R10"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.192205+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 55 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:drift \"no\" } WHERE { ?x a e:f_Run . ?x e:band \"low\" . ?x e:state \"ok\" . }" .
+
+e:R11 a e:Rule ;
+    rdfs:label "R11"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.192364+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 56 ;
+    e:scope e:f_Run ;
+    e:source e:Force ;
+    e:updateText "INSERT { ?x e:request \"yes\" } WHERE { ?x a e:f_Run . ?x e:demand \"yes\" . ?x e:state \"ok\" . }" .
+
+e:R12 a e:Rule ;
+    rdfs:label "R12"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.192486+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 57 ;
+    e:scope e:f_Run ;
+    e:source e:Missing ;
+    e:updateText "INSERT { ?x e:recovery \"yes\" } WHERE { ?x a e:f_Run . ?x e:file \"lost\" . ?x e:state \"ok\" . }" .
+
+e:R13 a e:Rule ;
+    rdfs:label "R13"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.192650+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 30 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:action \"Train\" } WHERE { ?x a e:f_Run . ?x e:drift \"yes\" . }" .
+
+e:R14 a e:Rule ;
+    rdfs:label "R14"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.192815+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 10 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:action \"Keep\" } WHERE { ?x a e:f_Run . ?x e:drift \"no\" . ?x e:file \"ready\" . }" .
+
+e:R15 a e:Rule ;
+    rdfs:label "R15"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.194083+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 35 ;
+    e:scope e:f_Run ;
+    e:source e:Force ;
+    e:updateText "INSERT { ?x e:action \"Train\" } WHERE { ?x a e:f_Run . ?x e:request \"yes\" . }" .
+
+e:R16 a e:Rule ;
+    rdfs:label "R16"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.194903+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 40 ;
+    e:scope e:f_Run ;
+    e:source e:Missing ;
+    e:updateText "INSERT { ?x e:action \"Train\" } WHERE { ?x a e:f_Run . ?x e:recovery \"yes\" . }" .
+
+e:R17 a e:Rule ;
+    rdfs:label "R17"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.195134+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 100 ;
+    e:scope e:f_Run ;
+    e:source e:Time ;
+    e:updateText "INSERT { ?x e:action \"Stop\" } WHERE { ?x a e:f_Run . ?x e:state \"bad\" . }" .
+
+e:R18 a e:Rule ;
+    rdfs:label "R18"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.195249+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 8 ;
+    e:scope e:f_Run ;
+    e:source e:Integrity ;
+    e:updateText "INSERT { ?x e:archive \"read\" } WHERE { ?x a e:f_Run . ?x e:action \"Keep\" . ?x e:match 1 . }" .
+
+e:R19 a e:Rule ;
+    rdfs:label "R19"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.195358+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 8 ;
+    e:scope e:f_Run ;
+    e:source e:Integrity ;
+    e:updateText "INSERT { ?x e:archive \"refresh\" } WHERE { ?x a e:f_Run . ?x e:action \"Keep\" . ?x e:match 0 . }" .
+
+e:R20 a e:Rule ;
+    rdfs:label "R20"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.196238+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 8 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:archive \"new\" } WHERE { ?x a e:f_Run . ?x e:action \"Train\" . }" .
+
+e:R21 a e:Rule ;
+    rdfs:label "R21"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.196362+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 8 ;
+    e:scope e:f_Run ;
+    e:source e:Time ;
+    e:updateText "INSERT { ?x e:archive \"block\" } WHERE { ?x a e:f_Run . ?x e:action \"Stop\" . }" .
+
+e:R22 a e:Rule ;
+    rdfs:label "R22"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.196577+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 5 ;
+    e:scope e:f_Run ;
+    e:source e:Integrity ;
+    e:updateText "INSERT { ?x e:report \"compare\" } WHERE { ?x a e:f_Run . ?x e:archive \"read\" . }" .
+
+e:R23 a e:Rule ;
+    rdfs:label "R23"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.196916+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 5 ;
+    e:scope e:f_Run ;
+    e:source e:Integrity ;
+    e:updateText "INSERT { ?x e:report \"predict\" } WHERE { ?x a e:f_Run . ?x e:archive \"refresh\" . }" .
+
+e:R24 a e:Rule ;
+    rdfs:label "R24"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.197116+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 5 ;
+    e:scope e:f_Run ;
+    e:source e:Limit ;
+    e:updateText "INSERT { ?x e:report \"validate\" } WHERE { ?x a e:f_Run . ?x e:archive \"new\" . }" .
+
+e:R25 a e:Rule ;
+    rdfs:label "R25"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.197634+00:00"^^xsd:dateTime ;
+    e:post "Запись в трассу" ;
+    e:pre "Тип Run" ;
+    e:priority 5 ;
+    e:scope e:f_Run ;
+    e:source e:Time ;
+    e:updateText "INSERT { ?x e:report \"repair\" } WHERE { ?x a e:f_Run . ?x e:archive \"block\" . }" .
+

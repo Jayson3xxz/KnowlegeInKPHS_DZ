@@ -1,0 +1,77 @@
+@prefix e: <urn:psi:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:shape_aligned a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path e:aligned ;
+    sh:targetClass e:f_Run .
+
+e:shape_batch a sh:PropertyShape ;
+    sh:class e:f_Batch ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path e:batch ;
+    sh:targetClass e:f_Run .
+
+e:shape_force a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path e:force ;
+    sh:targetClass e:f_Run .
+
+e:shape_margin a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:path e:margin ;
+    sh:targetClass e:f_Run .
+
+e:shape_match a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1 ;
+    sh:minCount 0 ;
+    sh:minInclusive 0 ;
+    sh:path e:match ;
+    sh:targetClass e:f_Run .
+
+e:shape_metricName a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path e:metricName ;
+    sh:targetClass e:f_Run .
+
+e:shape_psi a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path e:psi ;
+    sh:targetClass e:f_Run .
+
+e:shape_threshold a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path e:threshold ;
+    sh:targetClass e:f_Run .
+
+e:shape_weights a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path e:weights ;
+    sh:targetClass e:f_Run .
+

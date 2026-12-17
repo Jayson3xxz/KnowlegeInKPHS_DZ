@@ -1,0 +1,688 @@
+@prefix e: <urn:psi:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:action a owl:DatatypeProperty ;
+    rdfs:label "action"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.189961+00:00"^^xsd:dateTime .
+
+e:actor a owl:ObjectProperty .
+
+e:aligned a owl:DatatypeProperty ;
+    rdfs:label "Время согласовано"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:integer ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.178969+00:00"^^xsd:dateTime ;
+    e:mode "U" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:archive a owl:DatatypeProperty ;
+    rdfs:label "archive"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.190245+00:00"^^xsd:dateTime .
+
+e:auto a owl:ObjectProperty .
+
+e:band a owl:DatatypeProperty ;
+    rdfs:label "band"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.187617+00:00"^^xsd:dateTime .
+
+e:batch a owl:ObjectProperty ;
+    rdfs:label "Выборка"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range e:f_Batch ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.179395+00:00"^^xsd:dateTime ;
+    e:mode "U" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:before a owl:ObjectProperty .
+
+e:cause a owl:ObjectProperty .
+
+e:demand a owl:DatatypeProperty ;
+    rdfs:label "demand"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.188129+00:00"^^xsd:dateTime .
+
+e:does a owl:ObjectProperty .
+
+e:drift a owl:DatatypeProperty ;
+    rdfs:label "drift"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.188196+00:00"^^xsd:dateTime .
+
+e:example a owl:ObjectProperty .
+
+e:f_Base a e:f_Trial ;
+    rdfs:label "Базовый опыт"@ru ;
+    e:aligned 1 ;
+    e:author "А. О. Сорокин" ;
+    e:batch e:f_Now ;
+    e:concept e:Base ;
+    e:created "2026-12-17T13:36:24.172254+00:00"^^xsd:dateTime ;
+    e:force 0 ;
+    e:match 1 ;
+    e:psi 0.560 ;
+    e:weights 1 .
+
+e:f_Desk a e:f_Host ;
+    rdfs:label "Стенд 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Desk ;
+    e:created "2026-12-17T13:36:24.174826+00:00"^^xsd:dateTime ;
+    e:part e:f_Chip .
+
+e:f_File a e:f_Weights ;
+    rdfs:label "Файл модели"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:File ;
+    e:created "2026-12-17T13:36:24.174277+00:00"^^xsd:dateTime .
+
+e:f_Force a owl:Class ;
+    rdfs:label "Ручной запрос"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:f_Train ;
+    e:concept e:Force ;
+    e:created "2026-12-17T13:36:24.170428+00:00"^^xsd:dateTime ;
+    e:limits e:f_Choose .
+
+e:f_Integrity a owl:Class ;
+    rdfs:label "Сверка версий"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Integrity ;
+    e:created "2026-12-17T13:36:24.170513+00:00"^^xsd:dateTime ;
+    e:limits e:f_Keep,
+        e:f_Record .
+
+e:f_Job a e:f_Flow ;
+    rdfs:label "Prefect 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:f_Monitor ;
+    e:concept e:Job ;
+    e:created "2026-12-17T13:36:24.176432+00:00"^^xsd:dateTime .
+
+e:f_Limit a owl:Class ;
+    rdfs:label "Порог дрейфа"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:f_Train ;
+    e:concept e:Limit ;
+    e:created "2026-12-17T13:36:24.169729+00:00"^^xsd:dateTime ;
+    e:limits e:f_Choose,
+        e:f_Score .
+
+e:f_Log a e:f_Registry ;
+    rdfs:label "MLflow 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Log ;
+    e:created "2026-12-17T13:36:24.176200+00:00"^^xsd:dateTime .
+
+e:f_Missing a owl:Class ;
+    rdfs:label "Контроль весов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:f_Train ;
+    e:concept e:Missing ;
+    e:created "2026-12-17T13:36:24.169886+00:00"^^xsd:dateTime ;
+    e:limits e:f_Train .
+
+e:f_Net a e:f_Cross ;
+    rdfs:label "CMA 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Net ;
+    e:created "2026-12-17T13:36:24.175849+00:00"^^xsd:dateTime ;
+    e:uses e:f_Now .
+
+e:f_Pred a e:f_Archive ;
+    rdfs:label "predictions.npz"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Pred ;
+    e:created "2026-12-17T13:36:24.174498+00:00"^^xsd:dateTime .
+
+e:f_Ref a e:f_Reference ;
+    rdfs:label "Опора A"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Ref ;
+    e:created "2026-12-17T13:36:24.172719+00:00"^^xsd:dateTime .
+
+e:f_Rnn a e:f_LSTM ;
+    rdfs:label "LSTM 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Rnn ;
+    e:created "2026-12-17T13:36:24.176043+00:00"^^xsd:dateTime .
+
+e:f_Session a e:f_Event ;
+    rdfs:label "Контроль B"@ru ;
+    e:actor e:f_Ops ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Session ;
+    e:created "2026-12-17T13:36:24.176686+00:00"^^xsd:dateTime ;
+    e:input e:f_Shift ;
+    e:output e:f_Review .
+
+e:f_System a owl:Class ;
+    rdfs:label "Система прогноза"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:System ;
+    e:created "2026-12-17T13:36:24.170836+00:00"^^xsd:dateTime ;
+    e:on e:f_Host ;
+    e:part e:f_Flow,
+        e:f_Model,
+        e:f_Registry,
+        e:f_Version .
+
+e:f_Time a owl:Class ;
+    rdfs:label "Временная граница"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:cause e:f_Stop ;
+    e:concept e:Time ;
+    e:created "2026-12-17T13:36:24.169818+00:00"^^xsd:dateTime ;
+    e:limits e:f_Align .
+
+e:f_User a e:f_Analyst ;
+    rdfs:label "Аналитик 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:User ;
+    e:created "2026-12-17T13:36:24.175417+00:00"^^xsd:dateTime .
+
+e:file a owl:DatatypeProperty ;
+    rdfs:label "file"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.188042+00:00"^^xsd:dateTime .
+
+e:force a owl:DatatypeProperty ;
+    rdfs:label "Запрос"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:integer ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.178812+00:00"^^xsd:dateTime ;
+    e:mode "U" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:goal a owl:ObjectProperty .
+
+e:input a owl:ObjectProperty .
+
+e:isA a owl:ObjectProperty .
+
+e:limits a owl:ObjectProperty .
+
+e:makes a owl:ObjectProperty .
+
+e:margin a owl:DatatypeProperty ;
+    rdfs:label "Запас до порога"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:decimal ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.179763+00:00"^^xsd:dateTime ;
+    e:ifNeeded "margin" ;
+    e:mode "U" .
+
+e:match a owl:DatatypeProperty ;
+    rdfs:label "Архив совпадает"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:integer ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.179187+00:00"^^xsd:dateTime ;
+    e:mode "U" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:metric a owl:ObjectProperty .
+
+e:metricName a owl:DatatypeProperty ;
+    rdfs:label "Критерий"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.179573+00:00"^^xsd:dateTime ;
+    e:mode "S" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:on a owl:ObjectProperty .
+
+e:output a owl:ObjectProperty .
+
+e:part a owl:ObjectProperty .
+
+e:psi a owl:DatatypeProperty ;
+    rdfs:label "Средний PSI"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:decimal ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.177140+00:00"^^xsd:dateTime ;
+    e:mode "R" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:recovery a owl:DatatypeProperty ;
+    rdfs:label "recovery"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.189874+00:00"^^xsd:dateTime .
+
+e:report a owl:DatatypeProperty ;
+    rdfs:label "report"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.190340+00:00"^^xsd:dateTime .
+
+e:request a owl:DatatypeProperty ;
+    rdfs:label "request"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.188280+00:00"^^xsd:dateTime .
+
+e:state a owl:DatatypeProperty ;
+    rdfs:label "state"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:string ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.187897+00:00"^^xsd:dateTime .
+
+e:threshold a owl:DatatypeProperty ;
+    rdfs:label "Порог"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:decimal ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.178156+00:00"^^xsd:dateTime ;
+    e:mode "O" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:uses a owl:ObjectProperty .
+
+e:weights a owl:DatatypeProperty ;
+    rdfs:label "Есть веса"@ru ;
+    rdfs:domain e:f_Run ;
+    rdfs:range xsd:integer ;
+    e:author "А. О. Сорокин" ;
+    e:created "2026-12-17T13:36:24.178591+00:00"^^xsd:dateTime ;
+    e:mode "U" ;
+    e:onAdded "refresh" ;
+    e:onRemoved "detach" .
+
+e:f_Analyst a owl:Class ;
+    rdfs:label "Аналитик"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Analyst ;
+    e:created "2026-12-17T13:36:24.156221+00:00"^^xsd:dateTime ;
+    e:does e:f_Choose,
+        e:f_Keep,
+        e:f_Record,
+        e:f_Score .
+
+e:f_Chip a e:f_CPU ;
+    rdfs:label "CPU стенда"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Chip ;
+    e:created "2026-12-17T13:36:24.175069+00:00"^^xsd:dateTime .
+
+e:f_Cross a owl:Class ;
+    rdfs:label "Межмодальное внимание"@ru ;
+    rdfs:subClassOf e:f_Neural ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Cross ;
+    e:created "2026-12-17T13:36:24.171511+00:00"^^xsd:dateTime ;
+    e:makes e:f_Forecast ;
+    e:uses e:f_News,
+        e:f_Numbers .
+
+e:f_DA a owl:Class ;
+    rdfs:label "Направленная точность"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:DA ;
+    e:created "2026-12-17T13:36:24.158106+00:00"^^xsd:dateTime .
+
+e:f_Event a owl:Class ;
+    rdfs:label "Сеанс контроля"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:actor e:f_Engineer ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Event ;
+    e:created "2026-12-17T13:36:24.166887+00:00"^^xsd:dateTime ;
+    e:input e:f_Batch,
+        e:f_Trial ;
+    e:output e:f_Review .
+
+e:f_Hash a owl:Class ;
+    rdfs:label "Хэш"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Hash ;
+    e:created "2026-12-17T13:36:24.166966+00:00"^^xsd:dateTime .
+
+e:f_LSTM a owl:Class ;
+    rdfs:label "Числовая LSTM"@ru ;
+    rdfs:subClassOf e:f_Neural ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:LSTM ;
+    e:created "2026-12-17T13:36:24.171725+00:00"^^xsd:dateTime ;
+    e:makes e:f_Forecast ;
+    e:uses e:f_Numbers .
+
+e:f_MAE a owl:Class ;
+    rdfs:label "MAE"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:MAE ;
+    e:created "2026-12-17T13:36:24.157956+00:00"^^xsd:dateTime .
+
+e:f_Ops a e:f_Engineer ;
+    rdfs:label "Инженер 01"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Ops ;
+    e:created "2026-12-17T13:36:24.175643+00:00"^^xsd:dateTime .
+
+e:f_Quality a owl:Class ;
+    rdfs:label "Качество прогноза"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Quality ;
+    e:created "2026-12-17T13:36:24.156446+00:00"^^xsd:dateTime ;
+    e:metric e:f_DA,
+        e:f_MAE .
+
+e:f_Shift a e:f_Trial ;
+    rdfs:label "Сдвиг"@ru ;
+    e:aligned 1 ;
+    e:author "А. О. Сорокин" ;
+    e:batch e:f_Now ;
+    e:concept e:Shift ;
+    e:created "2026-12-17T13:36:24.172471+00:00"^^xsd:dateTime ;
+    e:force 0 ;
+    e:match 1 ;
+    e:psi 1.117 ;
+    e:weights 1 .
+
+e:f_Stability a owl:Class ;
+    rdfs:label "Стабильность входа"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Stability ;
+    e:created "2026-12-17T13:36:24.158361+00:00"^^xsd:dateTime ;
+    e:metric e:f_PSI .
+
+e:f_Target a owl:Class ;
+    rdfs:label "Доходность"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Target ;
+    e:created "2026-12-17T13:36:24.165226+00:00"^^xsd:dateTime .
+
+e:f_Version a owl:Class ;
+    rdfs:label "Контроль версий"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:f_Load ;
+    e:concept e:Version ;
+    e:created "2026-12-17T13:36:24.171949+00:00"^^xsd:dateTime .
+
+e:f_CPU a owl:Class ;
+    rdfs:label "Процессор"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:CPU ;
+    e:created "2026-12-17T13:36:24.169590+00:00"^^xsd:dateTime .
+
+e:f_Engineer a owl:Class ;
+    rdfs:label "Инженер"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Engineer ;
+    e:created "2026-12-17T13:36:24.156350+00:00"^^xsd:dateTime ;
+    e:does e:f_Align,
+        e:f_Load,
+        e:f_Monitor,
+        e:f_Stop,
+        e:f_Train .
+
+e:f_Flow a owl:Class ;
+    rdfs:label "Оркестратор"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:f_Choose,
+        e:f_Monitor,
+        e:f_Train ;
+    e:concept e:Flow ;
+    e:created "2026-12-17T13:36:24.170908+00:00"^^xsd:dateTime .
+
+e:f_Forecast a owl:Class ;
+    rdfs:label "Прогноз"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Forecast ;
+    e:created "2026-12-17T13:36:24.165361+00:00"^^xsd:dateTime .
+
+e:f_Host a owl:Class ;
+    rdfs:label "Рабочая станция"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Host ;
+    e:created "2026-12-17T13:36:24.167113+00:00"^^xsd:dateTime ;
+    e:part e:f_CPU .
+
+e:f_Model a owl:Class ;
+    rdfs:label "Модель"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Model ;
+    e:created "2026-12-17T13:36:24.171280+00:00"^^xsd:dateTime .
+
+e:f_Neural a owl:Class ;
+    rdfs:label "Нейросеть"@ru ;
+    rdfs:subClassOf e:f_Model ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Neural ;
+    e:created "2026-12-17T13:36:24.171408+00:00"^^xsd:dateTime .
+
+e:f_News a owl:Class ;
+    rdfs:label "Новостное окно"@ru ;
+    rdfs:subClassOf e:f_Window ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:News ;
+    e:created "2026-12-17T13:36:24.164869+00:00"^^xsd:dateTime .
+
+e:f_PSI a owl:Class ;
+    rdfs:label "Средний PSI"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:PSI ;
+    e:created "2026-12-17T13:36:24.158284+00:00"^^xsd:dateTime .
+
+e:f_Registry a owl:Class ;
+    rdfs:label "Журнал опытов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:auto e:f_Record ;
+    e:concept e:Registry ;
+    e:created "2026-12-17T13:36:24.171844+00:00"^^xsd:dateTime .
+
+e:f_Repeat a owl:Class ;
+    rdfs:label "Воспроизводимость"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Repeat ;
+    e:created "2026-12-17T13:36:24.156533+00:00"^^xsd:dateTime .
+
+e:f_Archive a owl:Class ;
+    rdfs:label "Архив прогнозов"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Archive ;
+    e:created "2026-12-17T13:36:24.165531+00:00"^^xsd:dateTime .
+
+e:f_Load a owl:Class ;
+    rdfs:label "Приём сводки"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:f_Align ;
+    e:concept e:Load ;
+    e:created "2026-12-17T13:36:24.160263+00:00"^^xsd:dateTime ;
+    e:uses e:f_Batch,
+        e:f_Reference,
+        e:f_Run .
+
+e:f_Monitor a owl:Class ;
+    rdfs:label "Мониторинг"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Monitor ;
+    e:created "2026-12-17T13:36:24.159678+00:00"^^xsd:dateTime ;
+    e:goal e:f_Repeat,
+        e:f_Stability ;
+    e:part e:f_Align,
+        e:f_Choose,
+        e:f_Keep,
+        e:f_Load,
+        e:f_Record,
+        e:f_Score,
+        e:f_Stop,
+        e:f_Train .
+
+e:f_Now a e:f_Batch ;
+    rdfs:label "Пакет B"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Now ;
+    e:created "2026-12-17T13:36:24.174031+00:00"^^xsd:dateTime .
+
+e:f_Numbers a owl:Class ;
+    rdfs:label "Числовое окно"@ru ;
+    rdfs:subClassOf e:f_Window ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Numbers ;
+    e:created "2026-12-17T13:36:24.165105+00:00"^^xsd:dateTime .
+
+e:f_Reference a owl:Class ;
+    rdfs:label "Опорная выборка"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Reference ;
+    e:created "2026-12-17T13:36:24.165640+00:00"^^xsd:dateTime .
+
+e:f_Trial a owl:Class ;
+    rdfs:label "Контрольный опыт"@ru ;
+    rdfs:subClassOf e:f_Run ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Trial ;
+    e:created "2026-12-17T13:36:24.166778+00:00"^^xsd:dateTime .
+
+e:f_Window a owl:Class ;
+    rdfs:label "Входное окно"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Window ;
+    e:created "2026-12-17T13:36:24.161926+00:00"^^xsd:dateTime .
+
+e:f_Align a owl:Class ;
+    rdfs:label "Проверка времени"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:f_Score ;
+    e:concept e:Align ;
+    e:created "2026-12-17T13:36:24.160364+00:00"^^xsd:dateTime ;
+    e:uses e:f_News,
+        e:f_Numbers .
+
+e:f_Keep a owl:Class ;
+    rdfs:label "Сохранение весов"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:f_Record ;
+    e:concept e:Keep ;
+    e:created "2026-12-17T13:36:24.161033+00:00"^^xsd:dateTime ;
+    e:uses e:f_Archive,
+        e:f_Weights .
+
+e:f_Review a owl:Class ;
+    rdfs:label "Решение"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Review ;
+    e:created "2026-12-17T13:36:24.165883+00:00"^^xsd:dateTime .
+
+e:f_Score a owl:Class ;
+    rdfs:label "Оценка сдвига"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:f_Choose ;
+    e:concept e:Score ;
+    e:created "2026-12-17T13:36:24.160440+00:00"^^xsd:dateTime ;
+    e:uses e:f_Batch,
+        e:f_Reference .
+
+e:f_Stop a owl:Class ;
+    rdfs:label "Разбор сбоя"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:f_Record ;
+    e:concept e:Stop ;
+    e:created "2026-12-17T13:36:24.161374+00:00"^^xsd:dateTime .
+
+e:f_Weights a owl:Class ;
+    rdfs:label "Веса"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Weights ;
+    e:created "2026-12-17T13:36:24.165456+00:00"^^xsd:dateTime .
+
+e:f_Batch a owl:Class ;
+    rdfs:label "Текущая выборка"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Batch ;
+    e:created "2026-12-17T13:36:24.165773+00:00"^^xsd:dateTime .
+
+e:f_Choose a owl:Class ;
+    rdfs:label "Выбор ветви"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:f_Keep,
+        e:f_Stop,
+        e:f_Train ;
+    e:concept e:Choose ;
+    e:created "2026-12-17T13:36:24.160593+00:00"^^xsd:dateTime ;
+    e:makes e:f_Review ;
+    e:uses e:f_Run,
+        e:f_Weights .
+
+e:f_Record a owl:Class ;
+    rdfs:label "Регистрация"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Record ;
+    e:created "2026-12-17T13:36:24.161448+00:00"^^xsd:dateTime ;
+    e:goal e:f_Repeat ;
+    e:makes e:f_Archive ;
+    e:uses e:f_Hash,
+        e:f_Review .
+
+e:f_Train a owl:Class ;
+    rdfs:label "Переобучение"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:before e:f_Record ;
+    e:concept e:Train ;
+    e:created "2026-12-17T13:36:24.160688+00:00"^^xsd:dateTime ;
+    e:goal e:f_Quality ;
+    e:makes e:f_Weights ;
+    e:uses e:f_Target,
+        e:f_Window .
+
+e:f_Data a owl:Class ;
+    rdfs:label "Данные опыта"@ru ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Data ;
+    e:created "2026-12-17T13:36:24.161547+00:00"^^xsd:dateTime .
+
+e:f_Run a owl:Class ;
+    rdfs:label "Опыт"@ru ;
+    rdfs:subClassOf e:f_Data ;
+    e:author "А. О. Сорокин" ;
+    e:concept e:Run ;
+    e:created "2026-12-17T13:36:24.166022+00:00"^^xsd:dateTime ;
+    e:metric e:f_PSI ;
+    e:metricName "PSI"^^xsd:string ;
+    e:threshold 0.80 .
+
